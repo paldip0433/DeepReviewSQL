@@ -1,0 +1,7 @@
+model_a_key,model_b_key,model_a,model_b,both_correct,only_a_correct,only_b_correct,both_incorrect,discordant_pairs,accuracy_difference,p_value,holm_adjusted_p,significant,higher_accuracy_model
+baseline,lstm,Embedding Baseline,LSTM,13501,1483,1518,3498,3001,-0.0017500000000000293,0.5348377030240142,0.5348377030240142,False,LSTM
+baseline,bilstm_attention,Embedding Baseline,BiLSTM + Attention,13723,1261,1704,3312,2965,-0.022150000000000003,4.215944330058724e-16,2.107972165029362e-15,True,BiLSTM + Attention
+baseline,transformer,Embedding Baseline,Transformer,13780,1204,1038,3978,2242,0.008299999999999974,0.0004900223127255773,0.0011485657544861598,True,Embedding Baseline
+lstm,bilstm_attention,LSTM,BiLSTM + Attention,13715,1304,1712,3269,3016,-0.020399999999999974,1.1523603259522067e-13,4.609441303808827e-13,True,BiLSTM + Attention
+lstm,transformer,LSTM,Transformer,13332,1687,1486,3495,3173,0.010050000000000003,0.0003828552514953866,0.0011485657544861598,True,LSTM
+bilstm_attention,transformer,BiLSTM + Attention,Transformer,13538,1889,1280,3293,3169,0.030449999999999977,2.3818537910090937e-27,1.4291122746054563e-26,True,BiLSTM + Attention

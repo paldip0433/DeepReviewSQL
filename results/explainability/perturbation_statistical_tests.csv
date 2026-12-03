@@ -1,0 +1,3 @@
+comparison,mean_paired_difference,wilcoxon_statistic,p_value,bonferroni_adjusted_p
+Highest attention vs Random,0.16674506892450153,1721870.0,6.088000520036883e-172,1.2176001040073766e-171
+Highest attention vs Lowest attention,0.18429914453066887,1781948.0,2.31060870504939e-201,4.62121741009878e-201

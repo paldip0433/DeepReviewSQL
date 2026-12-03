@@ -1,0 +1,15 @@
+{
+    "dataset": "Yelp/yelp_review_full",
+    "original_train_size": 650000,
+    "original_test_size": 50000,
+    "train_size": 90000,
+    "validation_size": 10000,
+    "test_size": 20000,
+    "train_fingerprint": "9aa9bca9e70a44c2",
+    "test_fingerprint": "78a2e2037d93590d",
+    "sentiment_mapping": {
+        "Negative": 0,
+        "Neutral": 1,
+        "Positive": 2
+    }
+}

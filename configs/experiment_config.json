@@ -1,0 +1,22 @@
+{
+    "project": "DeepReviewSQL",
+    "version": "2.0",
+    "random_seed": 42,
+    "dataset": "Yelp/yelp_review_full",
+    "development_size": 100000,
+    "test_size": 20000,
+    "validation_fraction": 0.1,
+    "vocab_size": 30000,
+    "max_length": 200,
+    "batch_size": 128,
+    "embedding_dim": 128,
+    "hidden_dim": 128,
+    "num_classes": 3,
+    "epochs": {
+        "baseline": 5,
+        "lstm": 3,
+        "bilstm_attention": 3,
+        "transformer": 2
+    },
+    "device": "cuda"
+}

@@ -1,0 +1,25 @@
+model_key,model_name,actual_sentiment,predicted_sentiment,errors,mean_confidence,error_share,error_rank
+baseline,Embedding Baseline,Neutral,Negative,1469,0.6456769768345814,0.2928628389154705,1
+baseline,Embedding Baseline,Neutral,Positive,1171,0.625419861972673,0.23345295055821372,2
+baseline,Embedding Baseline,Positive,Neutral,704,0.5363673734375,0.14035087719298245,3
+baseline,Embedding Baseline,Negative,Neutral,616,0.5488569012337662,0.12280701754385964,4
+baseline,Embedding Baseline,Positive,Negative,608,0.5968010388157895,0.12121212121212122,5
+baseline,Embedding Baseline,Negative,Positive,448,0.5666385303125,0.08931419457735247,6
+bilstm_attention,BiLSTM + Attention,Neutral,Negative,1191,0.7431252960033585,0.26044172315766456,1
+bilstm_attention,BiLSTM + Attention,Positive,Neutral,1043,0.621407932885906,0.22807784823966762,2
+bilstm_attention,BiLSTM + Attention,Neutral,Positive,840,0.7066800890357143,0.18368685764268533,3
+bilstm_attention,BiLSTM + Attention,Negative,Neutral,816,0.6317151465686275,0.17843866171003717,4
+bilstm_attention,BiLSTM + Attention,Positive,Negative,437,0.6945564232265445,0.09556090094030177,5
+bilstm_attention,BiLSTM + Attention,Negative,Positive,246,0.653347447398374,0.05379400830964356,6
+lstm,LSTM,Neutral,Positive,1227,0.7101614884922576,0.24633607709295322,1
+lstm,LSTM,Neutral,Negative,1117,0.7466391336794986,0.22425215820116443,2
+lstm,LSTM,Negative,Neutral,956,0.5983187703661088,0.19192933145954627,3
+lstm,LSTM,Positive,Neutral,842,0.5856541481828978,0.16904236097169242,4
+lstm,LSTM,Negative,Positive,449,0.6451682789532294,0.09014254165830154,5
+lstm,LSTM,Positive,Negative,390,0.6712064395384615,0.0782975306163421,6
+transformer,Transformer,Neutral,Negative,1262,0.7781800907131537,0.24353531455036664,1
+transformer,Transformer,Neutral,Positive,1173,0.744888248456948,0.22636047857969896,2
+transformer,Transformer,Positive,Neutral,897,0.6318684175250836,0.17309918950212272,3
+transformer,Transformer,Negative,Neutral,815,0.632686660392638,0.1572751833269008,4
+transformer,Transformer,Negative,Positive,528,0.705528311875,0.10189116171362408,5
+transformer,Transformer,Positive,Negative,507,0.7317201558579882,0.09783867232728677,6

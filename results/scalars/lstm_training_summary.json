@@ -1,0 +1,8 @@
+{
+    "model": "lstm",
+    "epochs_completed": 5,
+    "best_epoch": 5,
+    "best_validation_macro_f1": 0.7145346236061628,
+    "total_training_seconds": 71.55482548799955,
+    "parameters": 3972483
+}

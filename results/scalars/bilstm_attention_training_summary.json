@@ -1,0 +1,8 @@
+{
+    "model": "bilstm_attention",
+    "epochs_completed": 5,
+    "best_epoch": 4,
+    "best_validation_macro_f1": 0.7417087781195114,
+    "total_training_seconds": 171.35837314500031,
+    "parameters": 4105220
+}

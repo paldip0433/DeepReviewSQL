@@ -1,0 +1,59 @@
+{
+  "project": "DeepReviewSQL",
+  "generated_at": "2026-12-03T19:27:13.868614+00:00",
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "device": "cpu",
+    "cuda_available": false,
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "seaborn": "0.13.2",
+      "datasets": "4.8.5",
+      "tqdm": "4.67.3"
+    }
+  },
+  "dataset": {
+    "vocabulary_size": 30000,
+    "test_samples": 20000,
+    "maximum_sequence_length": 200,
+    "number_of_classes": 3
+  },
+  "best_model": {
+    "name": "BiLSTM with Attention",
+    "checkpoint": "artifacts/weights/bilstm_attention_best.pt",
+    "best_epoch": 4,
+    "validation_macro_f1": 0.7417087781195114,
+    "test_accuracy": 0.77135
+  },
+  "recovery_validation": {
+    "prediction_agreement": 1.0,
+    "mean_confidence_difference": 4.13446221084246e-08,
+    "maximum_confidence_difference": 8.977876281290875e-07,
+    "maximum_attention_normalization_error": 2.980232238769531e-07
+  },
+  "explainability": {
+    "attention_samples": 20000,
+    "perturbation_samples": 2000,
+    "minimum_sequence_length": 20,
+    "token_removal_fraction": 0.1,
+    "random_seed": 42,
+    "strategies": [
+      "Highest attention",
+      "Lowest attention",
+      "Random"
+    ],
+    "statistical_test": "Paired Wilcoxon signed-rank",
+    "multiple_testing_correction": "Bonferroni"
+  },
+  "artifact_validation": {
+    "required_artifacts": 37,
+    "passed": 37,
+    "checksummed_files": 158
+  }
+}

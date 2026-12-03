@@ -1,0 +1,8 @@
+{
+    "model": "transformer",
+    "epochs_completed": 5,
+    "best_epoch": 5,
+    "best_validation_macro_f1": 0.7127410574313449,
+    "total_training_seconds": 100.9183570780001,
+    "parameters": 4130947
+}

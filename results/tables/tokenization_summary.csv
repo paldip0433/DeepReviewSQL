@@ -1,0 +1,3 @@
+split,reviews,total_tokens,mean_token_length,median_token_length,p90_token_length,p95_token_length,p99_token_length,max_token_length,empty_reviews,oov_tokens,oov_rate_pct,vocabulary_coverage_pct,truncated_reviews,truncation_rate_pct,padding_rate_pct
+train,90000,11844762,131.60846666666666,98.0,274.0,361.0,603.0,1041,6,61190,0.5165996581442498,99.48340034185576,17243,19.15888888888889,46.147194444444445
+validation,10000,1313308,131.3308,97.0,275.0,360.0,605.0500000000011,1010,1,8403,0.6398346770140744,99.36016532298592,1910,19.1,46.12635

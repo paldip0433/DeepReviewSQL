@@ -1,0 +1,4 @@
+split,total_reviews,unique_reviews,avg_rating,avg_word_count
+test,20000,20000,2.939,134.53
+train,90000,90000,2.883,127.45
+validation,10000,10000,2.883,127.18

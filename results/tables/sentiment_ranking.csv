@@ -1,0 +1,4 @@
+sentiment,review_count,avg_word_count,frequency_rank,length_rank
+Negative,38983,146.22,1,1
+Positive,33201,105.83,2,3
+Neutral,17816,126.66,3,2

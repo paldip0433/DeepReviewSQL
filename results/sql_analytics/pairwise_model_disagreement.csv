@@ -1,0 +1,7 @@
+model_a,model_b,reviews,disagreement_rate,only_a_correct,only_b_correct
+LSTM,Transformer,20000,0.1855,1687,1486
+BiLSTM + Attention,Transformer,20000,0.1813,1889,1280
+Embedding Baseline,LSTM,20000,0.1765,1483,1518
+BiLSTM + Attention,LSTM,20000,0.1733,1712,1304
+Embedding Baseline,BiLSTM + Attention,20000,0.17065,1261,1704
+Embedding Baseline,Transformer,20000,0.13295,1204,1038

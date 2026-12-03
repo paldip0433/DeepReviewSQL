@@ -1,0 +1,5 @@
+model_key,model_name,total_reviews,high_confidence_predictions,high_confidence_errors,high_confidence_error_rate
+baseline,Embedding Baseline,20000,5951,295,0.04957150058813645
+bilstm_attention,BiLSTM + Attention,20000,9217,542,0.05880438320494738
+lstm,LSTM,20000,9100,673,0.07395604395604395
+transformer,Transformer,20000,10218,953,0.09326678410647876

@@ -1,0 +1,4 @@
+sentiment,review_count,avg_rating,avg_word_count,avg_char_count,min_words,max_words
+Negative,38983,1.47,146.22,790.48,1,1021
+Neutral,17816,3.0,126.66,692.29,1,963
+Positive,33201,4.479,105.83,582.38,1,941

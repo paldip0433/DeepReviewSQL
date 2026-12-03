@@ -1,0 +1,5 @@
+model,total_parameters,trainable_parameters,output_shape
+Embedding Baseline,3840387,3840387,"(8, 3)"
+LSTM,3972483,3972483,"(8, 3)"
+BiLSTM + Attention,4105220,4105220,"(8, 3)"
+Transformer,4130947,4130947,"(8, 3)"

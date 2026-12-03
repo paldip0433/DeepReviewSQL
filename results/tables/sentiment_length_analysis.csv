@@ -1,0 +1,16 @@
+sentiment,length_group,review_count,percentage
+Negative,0-50,8126,20.84
+Negative,101-200,11988,30.75
+Negative,201-300,4877,12.51
+Negative,300+,4012,10.29
+Negative,51-100,9980,25.6
+Neutral,0-50,4029,22.61
+Neutral,101-200,5567,31.25
+Neutral,201-300,1933,10.85
+Neutral,300+,1212,6.8
+Neutral,51-100,5075,28.49
+Positive,0-50,10493,31.6
+Positive,101-200,8793,26.48
+Positive,201-300,2774,8.36
+Positive,300+,1413,4.26
+Positive,51-100,9728,29.3

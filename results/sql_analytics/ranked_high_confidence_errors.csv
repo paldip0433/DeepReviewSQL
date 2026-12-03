@@ -1,0 +1,121 @@
+model_key,model_name,review_id,rating,actual_sentiment,predicted_sentiment,confidence,word_count,error_rank
+baseline,Embedding Baseline,109281,2,Negative,Positive,0.9937348,8,1
+baseline,Embedding Baseline,116535,1,Negative,Positive,0.99035317,15,2
+baseline,Embedding Baseline,109111,2,Negative,Positive,0.9883985,26,3
+baseline,Embedding Baseline,100591,2,Negative,Positive,0.9868341,6,4
+baseline,Embedding Baseline,104242,1,Negative,Positive,0.9857281,75,5
+baseline,Embedding Baseline,103852,2,Negative,Neutral,0.97978574,17,6
+baseline,Embedding Baseline,101100,2,Negative,Neutral,0.97963107,19,7
+baseline,Embedding Baseline,111306,1,Negative,Positive,0.97732633,61,8
+baseline,Embedding Baseline,101145,2,Negative,Neutral,0.96839404,16,9
+baseline,Embedding Baseline,115791,2,Negative,Positive,0.9615345,26,10
+baseline,Embedding Baseline,104463,3,Neutral,Negative,0.99999917,4,1
+baseline,Embedding Baseline,102475,3,Neutral,Positive,0.99998987,4,2
+baseline,Embedding Baseline,105317,3,Neutral,Negative,0.9999889,10,3
+baseline,Embedding Baseline,113938,3,Neutral,Positive,0.9999267,7,4
+baseline,Embedding Baseline,109680,3,Neutral,Positive,0.9998621,4,5
+baseline,Embedding Baseline,100095,3,Neutral,Positive,0.9998357,1,6
+baseline,Embedding Baseline,109319,3,Neutral,Negative,0.99954236,7,7
+baseline,Embedding Baseline,100811,3,Neutral,Positive,0.99953353,16,8
+baseline,Embedding Baseline,107189,3,Neutral,Positive,0.9995258,15,9
+baseline,Embedding Baseline,103897,3,Neutral,Positive,0.99948126,9,10
+baseline,Embedding Baseline,106582,4,Positive,Negative,0.999984,3,1
+baseline,Embedding Baseline,110411,4,Positive,Negative,0.9998926,4,2
+baseline,Embedding Baseline,116920,5,Positive,Negative,0.99857545,2,3
+baseline,Embedding Baseline,103527,4,Positive,Negative,0.99857426,38,4
+baseline,Embedding Baseline,102807,4,Positive,Negative,0.9973642,70,5
+baseline,Embedding Baseline,118967,4,Positive,Negative,0.9964904,3,6
+baseline,Embedding Baseline,119024,5,Positive,Negative,0.99597824,9,7
+baseline,Embedding Baseline,105376,4,Positive,Negative,0.98922485,4,8
+baseline,Embedding Baseline,116578,4,Positive,Negative,0.98846066,7,9
+baseline,Embedding Baseline,105628,4,Positive,Negative,0.9870279,6,10
+bilstm_attention,BiLSTM + Attention,104242,1,Negative,Positive,0.9993948,75,1
+bilstm_attention,BiLSTM + Attention,110149,2,Negative,Positive,0.9917175,158,2
+bilstm_attention,BiLSTM + Attention,111306,1,Negative,Positive,0.9826999,61,3
+bilstm_attention,BiLSTM + Attention,119342,2,Negative,Positive,0.98066264,47,4
+bilstm_attention,BiLSTM + Attention,104890,2,Negative,Neutral,0.98054266,18,5
+bilstm_attention,BiLSTM + Attention,110782,1,Negative,Positive,0.98030627,36,6
+bilstm_attention,BiLSTM + Attention,115791,2,Negative,Positive,0.97764266,26,7
+bilstm_attention,BiLSTM + Attention,116795,2,Negative,Positive,0.9767014,110,8
+bilstm_attention,BiLSTM + Attention,102851,1,Negative,Positive,0.9763608,50,9
+bilstm_attention,BiLSTM + Attention,116112,2,Negative,Positive,0.97525036,60,10
+bilstm_attention,BiLSTM + Attention,106385,3,Neutral,Positive,0.9990369,56,1
+bilstm_attention,BiLSTM + Attention,108998,3,Neutral,Positive,0.99840087,23,2
+bilstm_attention,BiLSTM + Attention,104047,3,Neutral,Negative,0.99830794,84,3
+bilstm_attention,BiLSTM + Attention,100811,3,Neutral,Positive,0.99822325,16,4
+bilstm_attention,BiLSTM + Attention,107189,3,Neutral,Positive,0.9972996,15,5
+bilstm_attention,BiLSTM + Attention,105107,3,Neutral,Positive,0.99704546,8,6
+bilstm_attention,BiLSTM + Attention,103058,3,Neutral,Positive,0.9969733,36,7
+bilstm_attention,BiLSTM + Attention,104766,3,Neutral,Negative,0.9968742,21,8
+bilstm_attention,BiLSTM + Attention,100601,3,Neutral,Positive,0.99684733,8,9
+bilstm_attention,BiLSTM + Attention,104889,3,Neutral,Negative,0.99657106,128,10
+bilstm_attention,BiLSTM + Attention,102807,4,Positive,Negative,0.9995426,70,1
+bilstm_attention,BiLSTM + Attention,103527,4,Positive,Negative,0.99897766,38,2
+bilstm_attention,BiLSTM + Attention,101986,4,Positive,Negative,0.9981579,169,3
+bilstm_attention,BiLSTM + Attention,118174,4,Positive,Negative,0.99596953,114,4
+bilstm_attention,BiLSTM + Attention,106007,4,Positive,Negative,0.9944807,241,5
+bilstm_attention,BiLSTM + Attention,101180,4,Positive,Negative,0.99348253,58,6
+bilstm_attention,BiLSTM + Attention,110301,4,Positive,Negative,0.9907444,48,7
+bilstm_attention,BiLSTM + Attention,112286,5,Positive,Negative,0.9901923,142,8
+bilstm_attention,BiLSTM + Attention,114593,4,Positive,Neutral,0.9890531,163,9
+bilstm_attention,BiLSTM + Attention,111010,5,Positive,Negative,0.9882769,15,10
+lstm,LSTM,102585,2,Negative,Positive,0.99221593,209,1
+lstm,LSTM,104242,1,Negative,Positive,0.99052304,75,2
+lstm,LSTM,115290,2,Negative,Positive,0.98451173,124,3
+lstm,LSTM,103414,2,Negative,Positive,0.9818896,106,4
+lstm,LSTM,111439,2,Negative,Positive,0.97704744,184,5
+lstm,LSTM,116003,2,Negative,Positive,0.9761111,119,6
+lstm,LSTM,108017,1,Negative,Positive,0.9755722,186,7
+lstm,LSTM,117148,2,Negative,Positive,0.97462374,82,8
+lstm,LSTM,106756,2,Negative,Positive,0.9711048,44,9
+lstm,LSTM,110007,1,Negative,Positive,0.9613331,99,10
+lstm,LSTM,109311,3,Neutral,Negative,0.9988543,171,1
+lstm,LSTM,113058,3,Neutral,Negative,0.99648213,146,2
+lstm,LSTM,110504,3,Neutral,Negative,0.99641764,87,3
+lstm,LSTM,108656,3,Neutral,Positive,0.9963264,43,4
+lstm,LSTM,111601,3,Neutral,Negative,0.99619436,184,5
+lstm,LSTM,104047,3,Neutral,Negative,0.9955446,84,6
+lstm,LSTM,103058,3,Neutral,Positive,0.9952407,36,7
+lstm,LSTM,111193,3,Neutral,Negative,0.9950334,107,8
+lstm,LSTM,104376,3,Neutral,Positive,0.9948886,79,9
+lstm,LSTM,101236,3,Neutral,Negative,0.99404514,68,10
+lstm,LSTM,103527,4,Positive,Negative,0.9969958,38,1
+lstm,LSTM,118790,4,Positive,Negative,0.994463,441,2
+lstm,LSTM,101180,4,Positive,Negative,0.9916985,58,3
+lstm,LSTM,110358,5,Positive,Negative,0.9906984,47,4
+lstm,LSTM,113348,4,Positive,Negative,0.98980904,120,5
+lstm,LSTM,118174,4,Positive,Negative,0.98807853,114,6
+lstm,LSTM,108512,4,Positive,Negative,0.98441863,213,7
+lstm,LSTM,104888,4,Positive,Negative,0.98087984,177,8
+lstm,LSTM,101986,4,Positive,Negative,0.9766287,169,9
+lstm,LSTM,116959,4,Positive,Negative,0.9759998,136,10
+transformer,Transformer,111306,1,Negative,Positive,0.99647117,61,1
+transformer,Transformer,118344,1,Negative,Positive,0.9919559,461,2
+transformer,Transformer,111327,1,Negative,Positive,0.9913715,64,3
+transformer,Transformer,104161,2,Negative,Positive,0.99099267,27,4
+transformer,Transformer,116535,1,Negative,Positive,0.9903106,15,5
+transformer,Transformer,115791,2,Negative,Positive,0.99016094,26,6
+transformer,Transformer,111148,2,Negative,Positive,0.9894671,74,7
+transformer,Transformer,107217,2,Negative,Positive,0.988998,437,8
+transformer,Transformer,112370,1,Negative,Positive,0.98891616,47,9
+transformer,Transformer,104651,2,Negative,Positive,0.9885294,58,10
+transformer,Transformer,103912,3,Neutral,Negative,0.9984475,42,1
+transformer,Transformer,117286,3,Neutral,Negative,0.99824405,63,2
+transformer,Transformer,108998,3,Neutral,Positive,0.99814737,23,3
+transformer,Transformer,108869,3,Neutral,Negative,0.99756444,36,4
+transformer,Transformer,102160,3,Neutral,Positive,0.9974596,49,5
+transformer,Transformer,116392,3,Neutral,Negative,0.9972228,13,6
+transformer,Transformer,104766,3,Neutral,Negative,0.99705887,21,7
+transformer,Transformer,112934,3,Neutral,Negative,0.9969683,86,8
+transformer,Transformer,110198,3,Neutral,Negative,0.9967829,21,9
+transformer,Transformer,103316,3,Neutral,Negative,0.99668556,26,10
+transformer,Transformer,102807,4,Positive,Negative,0.9981311,70,1
+transformer,Transformer,103527,4,Positive,Negative,0.99716514,38,2
+transformer,Transformer,112286,5,Positive,Negative,0.9949157,142,3
+transformer,Transformer,107862,4,Positive,Negative,0.9947343,255,4
+transformer,Transformer,101180,4,Positive,Negative,0.9943487,58,5
+transformer,Transformer,107416,5,Positive,Negative,0.9942,114,6
+transformer,Transformer,105907,4,Positive,Negative,0.99391997,101,7
+transformer,Transformer,115708,4,Positive,Negative,0.99352396,307,8
+transformer,Transformer,116530,5,Positive,Negative,0.99302965,130,9
+transformer,Transformer,115022,5,Positive,Negative,0.992656,78,10

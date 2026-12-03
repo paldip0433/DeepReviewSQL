@@ -1,0 +1,5 @@
+model_key,model,macro_roc_auc,macro_average_precision
+bilstm_attention,BiLSTM + Attention,0.9035764267090652,0.7933801929077333
+lstm,LSTM,0.8834605009798819,0.7568052088093754
+baseline,Embedding Baseline,0.8832700453790144,0.7514328148618062
+transformer,Transformer,0.881405111407035,0.7538612216643436

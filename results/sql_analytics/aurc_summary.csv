@@ -1,0 +1,5 @@
+model_key,model,aurc
+bilstm_attention,BiLSTM + Attention,0.08673810477512084
+lstm,LSTM,0.10106651279319079
+transformer,Transformer,0.10512955152222765
+baseline,Embedding Baseline,0.10786370866564453

@@ -1,0 +1,17 @@
+{
+    "tokenizer": "normalized_whitespace",
+    "lowercase": true,
+    "expand_negation": true,
+    "remove_urls": true,
+    "preserve_digits": true,
+    "remove_punctuation": true,
+    "remove_stopwords": false,
+    "vocabulary_source": "training_only",
+    "vocabulary_size": 30000,
+    "max_length": 200,
+    "padding": "right",
+    "truncation": "right",
+    "pad_idx": 0,
+    "unk_idx": 1,
+    "empty_sequence_policy": "single_UNK_token"
+}

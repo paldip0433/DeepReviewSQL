@@ -1,0 +1,38 @@
+[
+    {
+        "split": "train",
+        "reviews": 90000,
+        "total_tokens": 11844762,
+        "mean_token_length": 131.60846666666666,
+        "median_token_length": 98.0,
+        "p90_token_length": 274.0,
+        "p95_token_length": 361.0,
+        "p99_token_length": 603.0,
+        "max_token_length": 1041,
+        "empty_reviews": 6,
+        "oov_tokens": 61190,
+        "oov_rate_pct": 0.5165996581442498,
+        "vocabulary_coverage_pct": 99.48340034185576,
+        "truncated_reviews": 17243,
+        "truncation_rate_pct": 19.15888888888889,
+        "padding_rate_pct": 46.147194444444445
+    },
+    {
+        "split": "validation",
+        "reviews": 10000,
+        "total_tokens": 1313308,
+        "mean_token_length": 131.3308,
+        "median_token_length": 97.0,
+        "p90_token_length": 275.0,
+        "p95_token_length": 360.0,
+        "p99_token_length": 605.0500000000011,
+        "max_token_length": 1010,
+        "empty_reviews": 1,
+        "oov_tokens": 8403,
+        "oov_rate_pct": 0.6398346770140744,
+        "vocabulary_coverage_pct": 99.36016532298592,
+        "truncated_reviews": 1910,
+        "truncation_rate_pct": 19.1,
+        "padding_rate_pct": 46.12635
+    }
+]

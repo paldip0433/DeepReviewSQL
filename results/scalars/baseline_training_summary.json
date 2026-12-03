@@ -1,0 +1,8 @@
+{
+    "model": "baseline",
+    "epochs_completed": 5,
+    "best_epoch": 5,
+    "best_validation_macro_f1": 0.7025964549700142,
+    "total_training_seconds": 20.083630593999942,
+    "parameters": 3840387
+}

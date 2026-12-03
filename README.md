@@ -1,395 +1,434 @@
-# DeepReviewSQL — SQL-Driven Customer Review Intelligence with Deep Learning
+# DeepReviewSQL
 
-> **An end-to-end SQL + Deep Learning project for customer review analytics, sentiment classification, model comparison, and SQL-driven error analysis.**
+**Sentiment Analysis using Deep Learning, Statistics and SQL**
 
-DeepReviewSQL combines **relational data analytics with modern neural NLP** in a single reproducible Jupyter/Colab workflow.
+This project is about classifying customer reviews into negative, neutral and positive sentiments. I used the Yelp Review Full dataset and trained four different deep learning models using PyTorch.
 
-The project starts with customer reviews, stores and analyzes them using **SQLite + SQL**, then processes the review text with **PyTorch** and compares progressively more sophisticated deep-learning architectures. Model predictions are subsequently written back into SQLite so that SQL can be used for model-performance, confidence, and error analysis.
+Apart from comparing the accuracy of the models, I wanted to understand where they make mistakes, how reliable their predictions are and which words they pay attention to. I also used SQLite to store the data and analyse the predictions of all four models.
 
----
+## Table of Contents
 
-## Project Highlights
+- [Dataset](#1-dataset)
+- [Text preprocessing](#2-text-preprocessing)
+- [Deep learning models](#3-deep-learning-models)
+- [Model training](#4-model-training)
+- [Model evaluation](#5-model-evaluation)
+- [Statistical analysis](#6-statistical-analysis)
+- [SQL analysis](#7-sql-analysis)
+- [Attention analysis](#8-attention-analysis)
+- [Reproducibility](#9-reproducibility)
+- [Repository structure](#10-repository-structure)
+- [Getting started](#11-getting-started)
+- [Limitations and future work](#12-limitations-and-future-work)
 
-- Large-scale customer review processing
-- SQLite relational database
-- SQL aggregation and analytical queries
-- SQL subqueries
-- SQL window functions and ranking
-- SQL views
-- NLP preprocessing and vocabulary construction
-- PyTorch tensors and DataLoaders
-- GPU-based model training
-- Neural sentiment classification
-- Baseline embedding model
-- LSTM
-- Bidirectional LSTM + Attention
-- Transformer Encoder
-- Precision, Recall and F1 evaluation
-- Confusion matrices
-- Model confidence analysis
-- Error analysis through SQL
-- End-to-end SQL ↔ Deep Learning integration
-- Saved best-model checkpoint
-- New-review prediction function
+## 1. Dataset
 
----
+Dataset: [Yelp Review Full](https://huggingface.co/datasets/Yelp/yelp_review_full)
 
-## Architecture
+The original dataset contains reviews with ratings from 1 to 5 stars. I grouped these ratings into three sentiment classes.
 
-```text
-                 Yelp Review Dataset
-                         |
-                         v
-                Working Dataset
-              100,000 train reviews
-               20,000 test reviews
-                         |
-              +----------+----------+
-              |                     |
-              v                     v
-        SQL / SQLite Layer      NLP Pipeline
-              |                     |
-        Review analytics       Text cleaning
-        GROUP BY               Vocabulary
-        Subqueries             Integer sequences
-        Window functions       Padding / truncation
-        SQL Views                    |
-              |                     v
-              |                PyTorch tensors
-              |                     |
-              |          +----------+----------+
-              |          |          |          |
-              |          v          v          v
-              |       Baseline    LSTM     BiLSTM +
-              |                              Attention
-              |                                   |
-              |                                   v
-              |                              Best Model
-              |                                   |
-              +----------------+------------------+
-                               |
-                               v
-                       Model Predictions
-                               |
-                               v
-                         SQLite Analysis
-                    +----------+----------+
-                    |          |          |
-                    v          v          v
-                Accuracy   Confidence   Errors
-```
+| Rating | Sentiment | Class ID |
+|---|---|---:|
+| 1 and 2 stars | Negative | 0 |
+| 3 stars | Neutral | 1 |
+| 4 and 5 stars | Positive | 2 |
 
----
+I used separate training, validation and test sets. The final test set contains 20,000 reviews.
 
-## Dataset
+### Exploratory data analysis
 
-This project uses the **Yelp Review Full** dataset:
+I first looked at the rating distribution, sentiment distribution and review lengths before training the models.
 
-`Yelp/yelp_review_full`
+![EDA dashboard](figures/eda/eda_dashboard.png)
 
-The notebook downloads the dataset directly using the Hugging Face `datasets` library.
-
-For the completed experiment:
-
-- Training working subset: **100,000 reviews**
-- Test subset: **20,000 reviews**
-- Input fields: `label`, `text`
-- Rating is reconstructed as `label + 1`
-
-Sentiment classes used in the project:
-
-| Rating | Sentiment |
+| Rating distribution | Sentiment distribution |
 |---|---|
-| 1–2 stars | Negative |
-| 3 stars | Neutral |
-| 4–5 stars | Positive |
+| ![Ratings](figures/eda/rating_distribution.png) | ![Sentiments](figures/eda/sentiment_distribution.png) |
+| **Review length distribution** | **Average length by rating** |
+| ![Review lengths](figures/eda/review_length_distribution.png) | ![Length by rating](figures/eda/average_length_by_rating.png) |
 
-### Dataset note
+The neutral class has fewer samples than the other two classes. This is one reason why I looked at classwise performance instead of relying only on overall accuracy.
 
-The raw Yelp dataset is **not included in this repository**. The notebook downloads it when executed. This keeps the repository lightweight and avoids redistributing a large external dataset.
+## 2. Text preprocessing
 
----
+Before passing the reviews to the models, I cleaned the text, split it into tokens and converted the tokens into integer IDs using a vocabulary built from the training data.
 
-## Deep Learning Models
+| Setting | Value |
+|---|---:|
+| Vocabulary size | 30,000 |
+| Maximum sequence length | 200 |
+| Padding ID | 0 |
+| Unknown token ID | 1 |
+| Embedding dimension | 128 |
+| Number of classes | 3 |
 
-Four architectures were evaluated.
+Short reviews were padded and long reviews were truncated. I also checked vocabulary coverage and how often truncation occurred.
 
-### 1. Embedding + Mean Pooling
+![Preprocessing dashboard](figures/preprocessing/preprocessing_dashboard.png)
 
-```text
-Token IDs
-   ↓
-Embedding
-   ↓
-Mean Pooling
-   ↓
-Linear Classifier
+| Vocabulary coverage | Out-of-vocabulary rate |
+|---|---|
+| ![Coverage](figures/preprocessing/vocabulary_coverage.png) | ![OOV](figures/preprocessing/oov_rate.png) |
+| **Token length distribution** | **Truncation by sentiment** |
+| ![Token lengths](figures/preprocessing/token_length_distribution.png) | ![Truncation](figures/preprocessing/truncation_by_sentiment.png) |
+
+## 3. Deep learning models
+
+I implemented the following four models from scratch using PyTorch. No pretrained language model was used.
+
+| Model | Main idea |
+|---|---|
+| Embedding baseline | Takes the mean of the word embeddings and predicts the sentiment. |
+| LSTM | Reads the tokens in sequence and learns information from earlier tokens. |
+| BiLSTM + Attention | Reads the sequence in both directions and assigns attention weights to the token representations. |
+| Transformer | Uses self-attention to learn relationships between tokens. |
+
+The LSTM models use a hidden dimension of 128. The Transformer uses 4 attention heads, 2 layers and a feed-forward dimension of 256. All four models use a dropout rate of 0.3.
+
+The BiLSTM with Attention uses packed sequences and masks padding tokens when calculating attention weights.
+
+Model implementations: [`src/models.py`](src/models.py)
+
+Model settings: [`configs/model_configs.json`](configs/model_configs.json)
+
+## 4. Model training
+
+I tracked training and validation metrics during training and saved both the best and latest checkpoints for each model. I used validation macro F1 for checkpoint selection.
+
+![Training comparison](figures/training/comparative_training_dashboard.png)
+
+<details>
+<summary>Individual model training plots</summary>
+
+### Embedding baseline
+![Baseline training](figures/training/baseline_training_dashboard.png)
+
+### LSTM
+![LSTM training](figures/training/lstm_training_dashboard.png)
+
+### BiLSTM with Attention
+![BiLSTM training](figures/training/bilstm_attention_training_dashboard.png)
+
+### Transformer
+![Transformer training](figures/training/transformer_training_dashboard.png)
+
+</details>
+
+| Validation accuracy | Validation macro F1 |
+|---|---|
+| ![Accuracy](figures/training/comparison_val_accuracy.png) | ![Macro F1](figures/training/comparison_val_macro_f1.png) |
+| **Validation loss** | **Validation neutral F1** |
+| ![Loss](figures/training/comparison_val_loss.png) | ![Neutral F1](figures/training/comparison_val_neutral_f1.png) |
+
+Training histories: [`results/training_history/`](results/training_history/)
+
+## 5. Model evaluation
+
+All four models were evaluated on the same 20,000 test reviews.
+
+| Model | Accuracy | Macro precision | Macro recall | Macro F1 | Weighted F1 | Neutral F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| **BiLSTM + Attention** | **77.135%** | **0.73285** | **0.72946** | **0.73058** | **0.76982** | **0.52293** |
+| LSTM | 75.095% | 0.70460 | 0.70142 | 0.70201 | 0.74620 | 0.46761 |
+| Transformer | 74.090% | 0.69423 | 0.68909 | 0.69001 | 0.73449 | 0.45456 |
+| Embedding baseline | 74.920% | 0.70213 | 0.68800 | 0.68870 | 0.73654 | 0.43477 |
+
+![Final model comparison](figures/evaluation/final_test_performance_dashboard.png)
+
+The BiLSTM with Attention performed best in this experiment. Its best checkpoint was saved at epoch 4, with a validation macro F1 of 0.74171.
+
+### Classwise performance of BiLSTM + Attention
+
+| Sentiment | Precision | Recall | F1 | Test samples |
+|---|---:|---:|---:|---:|
+| Negative | 0.81521 | 0.87118 | 0.84227 | 8,244 |
+| Neutral | 0.53420 | 0.51213 | 0.52293 | 4,163 |
+| Positive | 0.84915 | 0.80508 | 0.82653 | 7,593 |
+
+Neutral reviews were the hardest to classify. The BiLSTM correctly classified 2,132 neutral reviews, compared with 1,523 for the baseline. That is 609 additional correct neutral predictions.
+
+### Confusion matrices
+
+![Normalized confusion matrices](figures/evaluation/confusion_dashboard_normalised.png)
+
+<details>
+<summary>Confusion matrices with actual counts</summary>
+
+![Confusion counts](figures/evaluation/confusion_dashboard_counts.png)
+
+</details>
+
+### Performance and training cost
+
+I also compared model performance with the time and computational cost of training.
+
+![Performance and cost](figures/evaluation/performance_cost_dashboard.png)
+
+![Performance versus training cost](figures/evaluation/performance_vs_training_cost.png)
+
+Full results: [`results/tables/test_model_comparison.csv`](results/tables/test_model_comparison.csv) and [`results/tables/classwise_test_metrics.csv`](results/tables/classwise_test_metrics.csv).
+
+## 6. Statistical analysis
+
+Accuracy alone does not tell us how certain we should be about a model's performance. I used a few statistical methods to compare the models and study their prediction probabilities.
+
+| Method | Why I used it |
+|---|---|
+| Bootstrap confidence intervals | To estimate uncertainty in evaluation metrics. |
+| Paired bootstrap | To compare models on the same reviews. |
+| McNemar test | To compare correct and incorrect predictions between models. |
+| ROC and precision-recall curves | To study how well the models separate the classes. |
+| Calibration analysis | To check whether predicted confidence matches observed accuracy. |
+
+### Confidence intervals and model comparisons
+
+![Bootstrap confidence intervals](results/statistical_analysis/figures/bootstrap_confidence_intervals.png)
+
+| Paired bootstrap comparisons | McNemar tests |
+|---|---|
+| ![Paired bootstrap](results/statistical_analysis/figures/paired_bootstrap_improvements.png) | ![McNemar](results/statistical_analysis/figures/mcnemar_significance_matrix.png) |
+
+### ROC and precision-recall curves
+
+![ROC and PR curves](results/statistical_analysis/figures/roc_precision_recall_dashboard.png)
+
+![Neutral class discrimination](results/statistical_analysis/figures/neutral_class_discrimination.png)
+
+### Calibration
+
+A model can give a wrong prediction even when its confidence is high. I used calibration plots to study this problem.
+
+![Calibration comparison](results/statistical_analysis/figures/calibration_comparison.png)
+
+<details>
+<summary>Reliability diagrams and classwise calibration</summary>
+
+![Reliability diagrams](results/statistical_analysis/figures/reliability_diagrams.png)
+
+![Classwise calibration](results/statistical_analysis/figures/classwise_calibration.png)
+
+</details>
+
+All statistical tables and plots are available in [`results/statistical_analysis/`](results/statistical_analysis/).
+
+## 7. SQL analysis
+
+I used SQLite for both the initial data analysis and the analysis of model predictions. This helped me work with the predictions of all four models in one place.
+
+### Evaluation database
+
+| Table or view | Number of records |
+|---|---:|
+| `model_registry` | 4 |
+| `evaluation_reviews` | 20,000 |
+| `evaluation_predictions` | 80,000 |
+| `v_prediction_audit` | 80,000 |
+| `v_review_difficulty` | 20,000 |
+
+The SQL part includes joins, common table expressions (CTEs), conditional aggregation, views and window functions such as `ROW_NUMBER()`, `DENSE_RANK()` and `NTILE()`.
+
+For example, the following query compares accuracy and average confidence across the models:
+
+```sql
+SELECT model_key,
+       COUNT(*) AS reviews,
+       AVG(correct_prediction) AS accuracy,
+       AVG(confidence) AS mean_confidence
+FROM v_prediction_audit
+GROUP BY model_key
+ORDER BY accuracy DESC;
 ```
 
-This serves as the neural baseline.
+### Review difficulty and model disagreement
 
-### 2. LSTM
+| Number of models that got a review wrong | Reviews |
+|---:|---:|
+| 0 | 12,289 |
+| 1 | 2,080 |
+| 2 | 1,615 |
+| 3 | 1,622 |
+| 4 | 2,394 |
 
-```text
-Token IDs
-   ↓
-Embedding
-   ↓
-LSTM
-   ↓
-Linear Classifier
-```
+![Review difficulty](results/sql_analytics/figures/review_difficulty_analysis.png)
 
-The LSTM introduces sequence-aware processing.
+### Review length and truncation
 
-### 3. BiLSTM + Attention
+4,231 test reviews (21.155%) had more than 200 tokens before truncation. All four models had lower accuracy on this group. This does not necessarily mean truncation alone caused the difference.
 
-```text
-Token IDs
-   ↓
-Embedding
-   ↓
-Bidirectional LSTM
-   ↓
-Attention
-   ↓
-Context Representation
-   ↓
-Linear Classifier
-```
+![Sequence length diagnostics](results/sql_analytics/figures/sequence_length_diagnostics.png)
 
-This was the strongest model under the experimental setup.
+### High-confidence errors
 
-### 4. Transformer Encoder
+I used SQL to find incorrect predictions with high confidence and to compare error patterns across the models.
 
-A small Transformer encoder was implemented with:
+![Confidence error diagnostics](results/sql_analytics/figures/confidence_error_diagnostics.png)
 
-- Embedding dimension: 128
-- Attention heads: 4
-- Encoder layers: 2
-- Feed-forward dimension: 256
-- Maximum sequence length: 200
+### Risk and coverage
 
-The Transformer experiment was deliberately kept small and trained for only two epochs because of the available compute budget.
+Instead of making a prediction for every review, a model can reject predictions when its confidence is low. I studied how accuracy changes when the confidence threshold is increased.
 
----
+| Model | Area under risk-coverage curve (AURC) |
+|---|---:|
+| **BiLSTM + Attention** | **0.086738** |
+| LSTM | 0.101067 |
+| Transformer | 0.105130 |
+| Embedding baseline | 0.107864 |
 
-## Results
+Lower AURC is better. The BiLSTM had about 19.59% lower AURC than the baseline.
 
-| Model | Test Accuracy | Macro F1 | Neutral F1 |
+![Risk and coverage](results/sql_analytics/figures/risk_coverage_dashboard.png)
+
+Some results for the BiLSTM:
+
+| Confidence threshold | Coverage | Accuracy on accepted reviews | Neutral coverage |
+|---:|---:|---:|---:|
+| 0.00 | 100.00% | 77.14% | 100.00% |
+| 0.60 | 83.31% | 82.59% | 70.91% |
+| 0.80 | 60.27% | 90.30% | 31.71% |
+| 0.90 | 46.09% | 94.12% | 14.70% |
+| 0.95 | 34.87% | 96.24% | 7.57% |
+
+Increasing the threshold improves accuracy on accepted reviews, but many neutral reviews are rejected. These are test-set results, not thresholds selected for deployment.
+
+SQL files: [`sql/`](sql/)
+
+SQL results: [`results/sql_analytics/`](results/sql_analytics/)
+
+## 8. Attention analysis
+
+I wanted to see which tokens the BiLSTM pays attention to and whether removing those tokens affects its predictions.
+
+Attention weights were extracted for all 20,000 test reviews. I checked that the weights sum to one for each review and that padding tokens receive zero attention.
+
+### Token-level attention
+
+I selected six high-confidence examples, one correct and one incorrect prediction from each sentiment class.
+
+![Token attention examples](results/explainability/figures/token_attention_examples.png)
+
+In some cases, words such as `worst`, `never`, `amazing` and `recommend` received high attention. In one neutral review, the model paid most of its attention to the word `stars` in the phrase `3 stars`.
+
+There were also cases where the review text and its assigned rating appeared to disagree.
+
+### Attention concentration
+
+| Sentiment | Mean entropy (correct) | Mean entropy (incorrect) | Top-5 mass (correct) | Top-5 mass (incorrect) |
+|---|---:|---:|---:|---:|
+| Negative | 0.83250 | 0.83923 | 36.92% | 36.84% |
+| Neutral | 0.80124 | 0.84635 | 41.03% | 35.94% |
+| Positive | 0.85070 | 0.85266 | 38.74% | 35.23% |
+
+### Token removal experiment
+
+I sampled 2,000 test reviews containing at least 20 tokens and removed about 10% of the tokens from each review using three methods:
+
+- Remove tokens with the highest attention weights.
+- Remove tokens with the lowest attention weights.
+- Remove randomly selected tokens.
+
+The original accuracy on these reviews was 75.80%.
+
+| Removal method | Mean probability drop | Prediction flip rate | Accuracy after removal |
 |---|---:|---:|---:|
-| Embedding + Mean Pooling | **74.74%** | 68.36% | 42.10% |
-| LSTM | **73.47%** | 68.31% | 43.87% |
-| **BiLSTM + Attention** | **76.22%** | **71.32%** | **48.65%** |
-| Transformer Encoder | **71.73%** | 64.00% | 34.72% |
+| Highest attention | 0.18862 | 27.15% | 64.40% |
+| Lowest attention | 0.00433 | 4.00% | 74.75% |
+| Random | 0.02188 | 7.55% | 73.10% |
 
-### Best Model
+![Token removal experiment](results/explainability/figures/attention_perturbation_analysis.png)
 
-**BiLSTM + Attention**
+Removing the highest-attention tokens reduced the probability of the original predicted class about 8.62 times as much as random removal, on average.
 
-- Test Accuracy: **76.22%**
-- Macro F1: **71.32%**
-- Neutral F1: **48.65%**
-- Negative F1: **83.41%**
-- Positive F1: **81.91%**
+I also used paired Wilcoxon signed-rank tests with Bonferroni correction.
 
-### Key finding
+| Comparison | Mean paired difference | Adjusted p-value |
+|---|---:|---:|
+| Highest vs random | 0.166745 | 1.2176e-171 |
+| Highest vs lowest | 0.184299 | 4.6212e-201 |
 
-The model performs substantially better on strongly negative and positive reviews than on neutral reviews.
+Both comparisons were statistically significant. This suggests that the highly attended tokens are useful for the model's predictions. However, attention weights alone do not prove that a particular word caused a prediction.
 
-The **Neutral** class is the primary classification challenge.
+Full results: [`results/explainability/`](results/explainability/)
 
-This is also visible in the SQL error analysis, where neutral reviews are frequently confused with negative or positive reviews.
+## 9. Reproducibility
 
----
+During the project, my Colab runtime disconnected after the model training and evaluation were complete. I restored the saved BiLSTM checkpoint, vocabulary and encoded test data in a new CPU runtime without training the model again.
 
-## SQL + Deep Learning Integration
+| Recovery check | Result |
+|---|---:|
+| Prediction agreement with original GPU evaluation | 100% |
+| Recovered test accuracy | 77.135% |
+| Maximum confidence difference | 8.98e-7 |
+| Maximum attention normalization error | 2.98e-7 |
+| Required artifact checks | 37/37 passed |
+| SQLite integrity checks | 2/2 passed |
+| Original files copied to repository staging folder | 165/165 |
+| SHA-256 checksum agreement during copying | 100% |
 
-A central goal of DeepReviewSQL is that SQL is not treated as a separate preprocessing step.
+The full archive contains the trained models, encoded data, SQL databases, configurations, predictions and experimental results. The checks above refer to the verified local replica, not a separate verification of the remote GitHub repository.
 
-Predictions generated by the best deep-learning model are loaded into the SQLite database.
+Reproducibility files: [`results/reproducibility/`](results/reproducibility/)
 
-The resulting `model_predictions` table contains information such as:
-
-- review ID
-- rating
-- review text
-- word count
-- character count
-- actual sentiment
-- predicted sentiment
-- prediction confidence
-- correctness
-
-SQL is then used to answer questions such as:
-
-- How accurate is the model for each sentiment class?
-- Which predicted class has the highest confidence?
-- Which sentiment transitions create the most errors?
-- Which reviews are difficult for the model?
-- How does predicted sentiment vary across star ratings?
-
-A SQL view is also created for class-level model performance.
-
----
-
-## Project Workflow
-
-```text
-1. Load Yelp Review Full dataset
-2. Select working train/test subsets
-3. Construct review-level analytical features
-4. Create SQLite database
-5. Perform SQL analytics
-6. Create sentiment labels
-7. Clean review text
-8. Build vocabulary
-9. Convert text to integer sequences
-10. Pad/truncate sequences
-11. Convert data to PyTorch tensors
-12. Train baseline model
-13. Train LSTM
-14. Train BiLSTM + Attention
-15. Train Transformer Encoder
-16. Compare models
-17. Generate best-model predictions
-18. Store predictions in SQLite
-19. Perform SQL error/confidence analysis
-20. Save model and vocabulary
-21. Demonstrate new-review prediction
-```
-
----
-
-## Repository Contents
-
-A minimal version of the repository can contain:
+## 10. Repository structure
 
 ```text
 DeepReviewSQL/
-│
-├── DeepReviewSQL.ipynb
-├── README.md
-├── requirements.txt
-│
-├── DeepReviewSQL_BiLSTM_Attention.pt
-├── DeepReviewSQL_vocab.json
-└── DeepReviewSQL_database.db
+├── artifacts/
+│   ├── vocabulary/
+│   └── weights/
+├── configs/
+├── data/
+│   ├── database/
+│   └── processed/
+├── figures/
+│   ├── eda/
+│   ├── preprocessing/
+│   ├── training/
+│   └── evaluation/
+├── results/
+│   ├── predictions/
+│   ├── scalars/
+│   ├── tables/
+│   ├── training_history/
+│   ├── statistical_analysis/
+│   ├── sql_analytics/
+│   ├── explainability/
+│   └── reproducibility/
+├── sql/
+├── src/
+├── .gitattributes
+└── README.md
 ```
 
-The model checkpoint, vocabulary and SQLite database are optional for the first GitHub upload but recommended if they are available and within GitHub's file-size limits.
+## 11. Getting started
 
-The **raw Yelp dataset should not be uploaded**. The notebook downloads it automatically.
+The project was developed in Google Colab using Python, PyTorch, SQLite, NumPy, Pandas, SciPy, Scikit-learn, Matplotlib, Seaborn and Hugging Face Datasets.
 
----
-
-## Running the Project
-
-### Google Colab
-
-The notebook was developed as a single Google Colab notebook.
-
-1. Open `DeepReviewSQL.ipynb` in Google Colab.
-2. Enable GPU when available.
-3. Run the cells sequentially.
-4. The dataset will be downloaded automatically.
-5. The notebook creates the SQLite database and performs the SQL + Deep Learning workflow.
-
-### Local environment
-
-Install dependencies:
+Install Git LFS before cloning, since the repository is intended to contain large model checkpoints and databases.
 
 ```bash
-pip install -r requirements.txt
+git lfs install
+git clone https://github.com/paldip0433/DeepReviewSQL.git
+cd DeepReviewSQL
+git lfs pull
 ```
 
-Then open:
+The original training environment is recorded in [`configs/environment.json`](configs/environment.json). The CPU recovery package versions are recorded in [`results/reproducibility/requirements-recovery.txt`](results/reproducibility/requirements-recovery.txt). A fresh installation outside Colab has not been fully tested.
 
-```text
-DeepReviewSQL.ipynb
-```
+The complete Colab notebook and project report will be added later.
 
----
+## 12. Limitations and future work
 
-## Reproducibility
+- Neutral sentiment is still difficult to classify.
+- Star ratings do not always match the sentiment of the review text.
+- Long reviews may lose useful information because of truncation.
+- The Transformer was trained from scratch. A pretrained model could be an interesting comparison in future work.
+- Removing tokens can change the meaning and structure of a sentence. The attention experiment also uses only one random removal per review.
+- I would like to test the models on reviews from another dataset and check how well they generalize.
 
-The project uses:
+## Dataset and references
 
-```text
-Random seed: 42
-Maximum sequence length: 200
-Vocabulary size: 30,000
-Batch size: 128
-Embedding dimension: 128
-```
+- [Yelp Review Full dataset](https://huggingface.co/datasets/Yelp/yelp_review_full)
+- [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
+- [SQLite documentation](https://www.sqlite.org/docs.html)
 
-The baseline was trained for 5 epochs.
-
-The LSTM and BiLSTM + Attention models were trained for 3 epochs.
-
-The Transformer Encoder was trained for 2 epochs.
-
-Results should therefore be interpreted as the outcome of the documented experimental setup rather than as an exhaustive hyperparameter search.
-
----
-
-## Limitations
-
-1. The experiments use a working subset rather than the entire Yelp Review Full dataset.
-2. Reviews are limited to 200 tokens.
-3. The vocabulary is constructed from the training data rather than using a pretrained tokenizer.
-4. The Transformer experiment used a small architecture and limited training budget.
-5. Neutral reviews remain substantially harder to classify.
-6. The baseline mean-pooling architecture does not explicitly model word order.
-7. No extensive hyperparameter optimization was performed.
-
----
-
-## Future Work
-
-Possible extensions include:
-
-- Fine-tuning BERT or DistilBERT
-- Pretrained tokenizers and embeddings
-- Larger training subsets
-- Class balancing
-- Hyperparameter optimization
-- Better handling of long reviews
-- Attention visualization and explainability
-- Model calibration
-- PostgreSQL deployment
-- REST API deployment
-- Interactive review-analysis dashboard
-- Streaming/production inference pipeline
-
----
-
-## Tech Stack
-
-- Python
-- Google Colab
-- Jupyter Notebook
-- Pandas
-- NumPy
-- SQLite
-- SQL
-- Hugging Face Datasets
-- PyTorch
-- Scikit-learn
-- Matplotlib
-
----
-
-## Project Status
-
-**Version 1.0 — Core project completed**
-
-The current version demonstrates an end-to-end SQL + Deep Learning workflow. The repository can be extended later with a more polished interface, pretrained Transformer models, additional SQL entities, deployment, and explainability.
-
----
-
-## Author
-
-**Dipendu Pal**
-
-DeepReviewSQL — SQL + Deep Learning Customer Review Intelligence
+The original review data is subject to its applicable dataset terms. Redistribution permission for the full archive should be checked before making it public.

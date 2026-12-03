@@ -1,0 +1,8 @@
+{
+    "selected_model": "bilstm_attention",
+    "selected_model_name": "BiLSTM + Attention",
+    "selection_metric": "validation_macro_f1",
+    "best_epoch": 4,
+    "validation_macro_f1": 0.7417087781195114,
+    "checkpoint": "artifacts/weights/bilstm_attention_best.pt"
+}

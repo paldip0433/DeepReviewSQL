@@ -1,0 +1,4 @@
+split,samples,sequence_length,batches
+train,90000,200,704
+validation,10000,200,79
+test,20000,200,157
